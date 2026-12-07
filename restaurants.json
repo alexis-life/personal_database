@@ -802,7 +802,7 @@
     "date": "2026-03-08",
     "location": "15828 hesperian blvd, san lorenzo, ca 94580",
     "people": "jordan mai, eric trinh, vincent wong",
-    "would_return": "",
+    "would_return": "yes",
     "return_visit": "no",
     "cuisine": "chinese",
     "food": "A",
@@ -1208,7 +1208,7 @@
     "date": "2026-07-07",
     "location": "1204 broadway, burlingame, ca 94010",
     "people": "jordan mai, eric trinh",
-    "would_return": "",
+    "would_return": "yes",
     "return_visit": "yes",
     "cuisine": "japanese",
     "food": "A",
@@ -1846,5 +1846,33 @@
     "atmosphere": "",
     "value": "",
     "overall": ""
+  },
+  {
+    "name": "curry hyuga",
+    "date": "2026-11-24",
+    "location": "1204 broadway, burlingame, ca 94010",
+    "people": "kenny huynh",
+    "would_return": "",
+    "return_visit": "yes",
+    "cuisine": "japanese",
+    "food": "A",
+    "service": "S",
+    "atmosphere": "A",
+    "value": "B",
+    "overall": "A"
+  },
+  {
+    "name": "yin ji chang fen - san lorenzo",
+    "date": "2026-12-06",
+    "location": "15828 hesperian blvd, san lorenzo, ca 94580",
+    "people": "kenny huynh",
+    "would_return": "yes",
+    "return_visit": "yes",
+    "cuisine": "chinese",
+    "food": "A",
+    "service": "B",
+    "atmosphere": "A",
+    "value": "A",
+    "overall": "A"
   }
 ]

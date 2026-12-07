@@ -1841,5 +1841,95 @@
     "overall": "",
     "genres": [],
     "imdb_id": "tt2321555"
+  },
+  {
+    "title": "the hunger games sunrise on the reaping",
+    "year": 2026,
+    "watch_date": "2026-11-26",
+    "location": "daly city cinemark theatre",
+    "people": "kenny huynh",
+    "rating": 6,
+    "overall": "",
+    "genres": [
+      "action",
+      "adventure"
+    ],
+    "imdb_id": ""
+  },
+  {
+    "title": "the hunger games",
+    "year": 2012,
+    "watch_date": "2026-11-27",
+    "location": "daly city home",
+    "people": "kenny huynh",
+    "rating": 7,
+    "overall": "",
+    "genres": [
+      "sci-fi",
+      "action",
+      "adventure",
+      "mystery_thriller"
+    ],
+    "imdb_id": ""
+  },
+  {
+    "title": "the hunger games catching fire",
+    "year": 2013,
+    "watch_date": "2026-11-27",
+    "location": "daly city home",
+    "people": "kenny huynh",
+    "rating": 8,
+    "overall": "",
+    "genres": [
+      "sci-fi",
+      "action",
+      "adventure"
+    ],
+    "imdb_id": ""
+  },
+  {
+    "title": "the hunger games mockingjay – part 1",
+    "year": 2014,
+    "watch_date": "2026-11-27",
+    "location": "daly city home",
+    "people": "kenny huynh",
+    "rating": 5,
+    "overall": "",
+    "genres": [
+      "sci-fi",
+      "action",
+      "adventure"
+    ],
+    "imdb_id": ""
+  },
+  {
+    "title": "the hunger games mockingjay – part 2",
+    "year": 2015,
+    "watch_date": "2026-11-28",
+    "location": "daly city home",
+    "people": "kenny huynh",
+    "rating": null,
+    "overall": "",
+    "genres": [
+      "sci-fi",
+      "action",
+      "adventure"
+    ],
+    "imdb_id": ""
+  },
+  {
+    "title": "the hunger games the ballad of songbirds and snakes",
+    "year": 2023,
+    "watch_date": "2026-12-06",
+    "location": "daly city home",
+    "people": "kenny huynh",
+    "rating": 7,
+    "overall": "",
+    "genres": [
+      "action",
+      "adventure",
+      "sci-fi"
+    ],
+    "imdb_id": "tt10545296"
   }
 ]
