@@ -1727,22 +1727,6 @@
     "imdb_id": "tt33764258"
   },
   {
-    "title": "the drama (2026) - unfinished",
-    "year": null,
-    "watch_date": "2026-08-01",
-    "location": "plane (sfo → ord)",
-    "people": "alone",
-    "rating": null,
-    "overall": "",
-    "genres": [
-      "drama",
-      "romance",
-      "comedy",
-      "mystery_thriller"
-    ],
-    "imdb_id": ""
-  },
-  {
     "title": "coyote vs acme",
     "year": 2026,
     "watch_date": "2026-09-19",
@@ -1764,8 +1748,8 @@
     "watch_date": "2026-09-25",
     "location": "jit office",
     "people": "destiny xiong, maria z, maria p, johanna lazaro, jess, jamila, billy",
-    "rating": null,
-    "overall": "",
+    "rating": 5,
+    "overall": "witch sisters and a detective who falls for sally from a letter, and i was lost",
     "genres": [
       "comedy",
       "fantasy",
@@ -1780,7 +1764,7 @@
     "location": "daly city home",
     "people": "kenny huynh",
     "rating": 9,
-    "overall": "",
+    "overall": "grief voicemails and a cute, well scripted romance with a satisfying ending",
     "genres": [
       "romance"
     ],
@@ -1793,7 +1777,7 @@
     "location": "daly city cinemark theatre",
     "people": "kenny huynh",
     "rating": 5,
-    "overall": "",
+    "overall": "fan service fights and comic relief with a corny sing-along ending",
     "genres": [
       "action",
       "adventure"
@@ -1806,8 +1790,8 @@
     "watch_date": "2026-10-31",
     "location": "san mateo cinemark theatre",
     "people": "kenny huynh",
-    "rating": null,
-    "overall": "",
+    "rating": 9,
+    "overall": "weird village where everyone is their job, and the wicker husband is the only real partnership",
     "genres": [
       "fantasy",
       "romance",
@@ -1821,8 +1805,8 @@
     "watch_date": "2026-11-04",
     "location": "tanfran cinemark theatre",
     "people": "kenny huynh, jordan mai, eric trinh, ellison bernabe",
-    "rating": null,
-    "overall": "",
+    "rating": 9,
+    "overall": "magic woods rescue with a blood tree and a sick war sequence, and we missed the opening",
     "genres": [
       "fantasy",
       "adventure",
@@ -1837,9 +1821,15 @@
     "watch_date": "2026-11-08",
     "location": "daly city cinemark theatre",
     "people": "kenny huynh, bernice tang",
-    "rating": null,
-    "overall": "",
-    "genres": [],
+    "rating": 7,
+    "overall": "kids movie with an obvious ending and a main kid who never apologizes",
+    "genres": [
+      "kids_family",
+      "comedy",
+      "adventure",
+      "animation",
+      "fantasy"
+    ],
     "imdb_id": "tt2321555"
   },
   {
@@ -1849,12 +1839,12 @@
     "location": "daly city cinemark theatre",
     "people": "kenny huynh",
     "rating": 6,
-    "overall": "",
+    "overall": "haymitch’s quarter quell is all propaganda, and the big win feels manufactured",
     "genres": [
       "action",
       "adventure"
     ],
-    "imdb_id": ""
+    "imdb_id": "tt32558705"
   },
   {
     "title": "the hunger games",
@@ -1863,14 +1853,14 @@
     "location": "daly city home",
     "people": "kenny huynh",
     "rating": 7,
-    "overall": "",
+    "overall": "katniss volunteers for prim, and the games are fine if you already know the story",
     "genres": [
       "sci-fi",
       "action",
       "adventure",
       "mystery_thriller"
     ],
-    "imdb_id": ""
+    "imdb_id": "tt1392170"
   },
   {
     "title": "the hunger games catching fire",
@@ -1879,13 +1869,13 @@
     "location": "daly city home",
     "people": "kenny huynh",
     "rating": 8,
-    "overall": "",
+    "overall": "victors get dragged back in, and katniss’s ptsd plus the quarter quell actually work",
     "genres": [
       "sci-fi",
       "action",
       "adventure"
     ],
-    "imdb_id": ""
+    "imdb_id": "tt1951264"
   },
   {
     "title": "the hunger games mockingjay – part 1",
@@ -1894,13 +1884,13 @@
     "location": "daly city home",
     "people": "kenny huynh",
     "rating": 5,
-    "overall": "",
+    "overall": "propaganda half where katniss is annoying and peeta gets hijacked into trying to kill her",
     "genres": [
       "sci-fi",
       "action",
       "adventure"
     ],
-    "imdb_id": ""
+    "imdb_id": "tt1951265"
   },
   {
     "title": "the hunger games mockingjay – part 2",
@@ -1908,14 +1898,14 @@
     "watch_date": "2026-11-28",
     "location": "daly city home",
     "people": "kenny huynh",
-    "rating": null,
-    "overall": "",
+    "rating": 5,
+    "overall": "katniss finishes the war, then turns on coin after the capitol kids get bombed",
     "genres": [
       "sci-fi",
       "action",
       "adventure"
     ],
-    "imdb_id": ""
+    "imdb_id": "tt1951266"
   },
   {
     "title": "the hunger games the ballad of songbirds and snakes",
@@ -1924,7 +1914,7 @@
     "location": "daly city home",
     "people": "kenny huynh",
     "rating": 7,
-    "overall": "",
+    "overall": "snow origin story where mentoring lucy gray turns into the thing he loves most destroying him",
     "genres": [
       "action",
       "adventure",
