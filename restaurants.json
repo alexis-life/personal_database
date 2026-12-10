@@ -1888,5 +1888,19 @@
     "atmosphere": "A",
     "value": "A",
     "overall": "A"
+  },
+  {
+    "name": "marufuku ramen serramonte",
+    "date": "2026-12-09",
+    "location": "36 serramonte center unit 232, daly city, ca 94015",
+    "people": "kenny huynh, bernice tang",
+    "would_return": "",
+    "return_visit": "yes",
+    "cuisine": "japanese",
+    "food": "A",
+    "service": "A",
+    "atmosphere": "A",
+    "value": "B",
+    "overall": "A-"
   }
 ]
