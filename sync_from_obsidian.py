@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Sync Dimoo, movie, and restaurant data from Obsidian vault to dashboard JSON files.
+Sync Dimoo, Pop Cube, movie, and restaurant data from Obsidian vault to dashboard JSON files.
 Run from the repo root: python3 sync_from_obsidian.py
 """
 
@@ -16,6 +16,8 @@ from pathlib import Path
 VAULT      = Path(os.environ["OBSIDIAN_VAULT"]) if os.environ.get("OBSIDIAN_VAULT") \
              else Path.home() / "Library/Mobile Documents/iCloud~md~obsidian/Documents/personal"
 DIMOOS_DIR  = VAULT / "atlas/cards/dimoos"
+POP_CUBES_FILE = VAULT / "atlas/cards/pop cubes.md"
+POP_CUBES_DIR  = VAULT / "atlas/cards/pop cubes"
 MOVIES_DIR  = VAULT / "atlas/cards/movies"
 REST_DIR    = VAULT / "atlas/cards/restaurants"
 DESSERT_DIR = VAULT / "atlas/cards/dessert shop"
@@ -198,6 +200,79 @@ def load_dimoos():
 
     dimoos.sort(key=lambda d: d["series_date"])
     return dimoos
+
+
+# ── Pop Cubes ─────────────────────────────────────────────────────────────────
+
+def _pop_cube_source_files():
+    """Return Pop Cube Obsidian notes, or None if the collection hasn't been
+    written yet. Supports a single note (`atlas/cards/pop cubes.md`) and/or a
+    folder of series notes (`atlas/cards/pop cubes/*.md`)."""
+    files = []
+    if POP_CUBES_FILE.is_file():
+        files.append(POP_CUBES_FILE)
+    if POP_CUBES_DIR.is_dir():
+        files.extend(sorted(POP_CUBES_DIR.glob("*.md")))
+    return files or None
+
+
+def _parse_pop_cube_file(filepath):
+    cubes = []
+    fm = parse_frontmatter(filepath)
+    file_series = fm.get("series_name", "").strip()
+
+    with open(filepath, encoding="utf-8") as fh:
+        lines = fh.readlines()
+
+    for line in lines:
+        line = line.rstrip("\n")
+        if re.search(r"\|[-\s|]+\|", line):
+            continue
+        if not line.startswith("|"):
+            continue
+
+        fields = extract_inline_fields(line)
+        if not fields:
+            continue
+
+        name = fields.get("name", "").strip()
+        if not name:
+            continue
+
+        owned = fields.get("owned", "yes").strip().lower() or "yes"
+        if owned != "yes":
+            continue
+
+        who_parts = [fields.get("who", "")]
+        for k, v in sorted(fields.items()):
+            if k.startswith("who_dup") and v and v != "n/a":
+                who_parts.append(v)
+        who = "; ".join(p for p in who_parts if p and p != "n/a")
+
+        series = fields.get("series", "").strip() or file_series or "pop cubes"
+
+        cubes.append({
+            "name":          name,
+            "series":        series,
+            "owned":         "yes",
+            "how":           fields.get("how", "n/a") or "n/a",
+            "who":           who,
+            "purchase_date": parse_dimoo_date(fields.get("date", "n/a")),
+        })
+    return cubes
+
+
+def load_pop_cubes():
+    """Load owned Pop Cubes from Obsidian. Returns None when the source note
+    is missing so a NAS sync cannot wipe the seeded pop_cubes.json."""
+    files = _pop_cube_source_files()
+    if files is None:
+        return None
+
+    cubes = []
+    for f in files:
+        cubes.extend(_parse_pop_cube_file(f))
+    return cubes
 
 
 # ── Movies ────────────────────────────────────────────────────────────────────
@@ -494,6 +569,14 @@ if __name__ == "__main__":
     with open(OUT_DIR / "dimoos.json", "w", encoding="utf-8") as f:
         json.dump(dimoos, f, ensure_ascii=False, indent=2)
     print(f"Wrote {len(dimoos)} dimoos → dimoos.json")
+
+    pop_cubes = load_pop_cubes()
+    if pop_cubes is None:
+        print("Pop cubes note not found, leaving pop_cubes.json unchanged")
+    else:
+        with open(OUT_DIR / "pop_cubes.json", "w", encoding="utf-8") as f:
+            json.dump(pop_cubes, f, ensure_ascii=False, indent=2)
+        print(f"Wrote {len(pop_cubes)} pop cubes → pop_cubes.json")
 
     movies = load_movies()
     with open(OUT_DIR / "movies.json", "w", encoding="utf-8") as f:

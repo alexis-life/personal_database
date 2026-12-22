@@ -43,6 +43,12 @@
     </div>
     <div class="sub-list" id="sub-dimoo"></div>
 
+    <div class="nav-item" data-section="popcubes" data-nav="popcubes">
+      <span>Pop Cubes</span>
+      <span class="nav-chevron"></span>
+    </div>
+    <div class="sub-list" id="sub-popcubes"></div>
+
     <div class="nav-item" data-section="optcg" data-nav="optcg">
       <span>OP TCG Cards</span>
       <span class="nav-chevron"></span>
@@ -133,6 +139,37 @@
             </tr>
           </thead>
           <tbody id="d-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Pop Cubes ── -->
+  <section class="section" id="section-popcubes">
+    <div class="stat-grid" id="pc-stat-grid"></div>
+    <div class="chart-grid" id="pc-chart-grid"></div>
+    <div class="table-card">
+      <div class="table-header">
+        <div class="table-title-row">
+          <span class="table-title">Pop Cubes</span>
+          <span class="count-pill" id="pc-count">0</span>
+        </div>
+        <div class="table-filters">
+          <input id="pc-search" type="text" placeholder="Search&#8230;" style="width:160px">
+        </div>
+      </div>
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th style="width:24%" data-sort="name">Name</th>
+              <th class="col-series" style="width:28%">Series</th>
+              <th style="width:16%" data-sort="how">How</th>
+              <th style="width:18%">Who / Source</th>
+              <th style="width:14%" data-sort="date">Date</th>
+            </tr>
+          </thead>
+          <tbody id="pc-tbody"></tbody>
         </table>
       </div>
     </div>
@@ -336,6 +373,7 @@
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
 <script src="js/app.js"></script>
 <script src="js/dimoo.js"></script>
+<script src="js/pop_cubes.js"></script>
 <script src="js/movies.js"></script>
 <script src="js/restaurants.js"></script>
 <script src="js/dessert_shops.js"></script>
