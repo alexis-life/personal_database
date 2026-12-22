@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>data · alexischao.com</title>
-<meta name="description" content="A personal dashboard for tracking collections — dimoos, movies, restaurants, and more.">
+<meta name="description" content="A personal dashboard for tracking collections — dimoos, pop cubes, movies, restaurants, and more.">
 
 <meta property="og:type" content="website">
 <meta property="og:title" content="My Collections">
@@ -54,6 +54,12 @@
       <span class="nav-chevron"></span>
     </div>
     <div class="sub-list" id="sub-playing"></div>
+
+    <div class="nav-item" data-section="popcubes" data-nav="popcubes">
+      <span>Pop Cubes</span>
+      <span class="nav-chevron"></span>
+    </div>
+    <div class="sub-list" id="sub-popcubes"></div>
 
     <div class="sidebar-section-label" style="margin-top:8px">Reviews</div>
     <div class="nav-item" data-section="movies" data-nav="movies">
@@ -210,6 +216,37 @@
     </div>
   </section>
 
+  <!-- ── Pop Cubes ── -->
+  <section class="section" id="section-popcubes">
+    <div class="stat-grid" id="pc-stat-grid"></div>
+    <div class="chart-grid" id="pc-chart-grid"></div>
+    <div class="table-card">
+      <div class="table-header">
+        <div class="table-title-row">
+          <span class="table-title">Pop Cubes</span>
+          <span class="count-pill" id="pc-count">0</span>
+        </div>
+        <div class="table-filters">
+          <input id="pc-search" type="text" placeholder="Search&#8230;" style="width:160px">
+        </div>
+      </div>
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th style="width:28%" data-sort="name">Name</th>
+              <th class="col-series" style="width:28%">Series</th>
+              <th style="width:16%" data-sort="how">How</th>
+              <th style="width:16%">Who / Source</th>
+              <th style="width:12%" data-sort="date">Date</th>
+            </tr>
+          </thead>
+          <tbody id="pc-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
   <!-- ── Movies ── -->
   <section class="section" id="section-movies">
     <div class="stat-grid" id="m-stat-grid"></div>
@@ -341,6 +378,7 @@
 <script src="js/dessert_shops.js"></script>
 <script src="js/optcg.js"></script>
 <script src="js/playing_cards.js"></script>
+<script src="js/pop_cubes.js"></script>
 <script>init();</script>
 </body>
 </html>

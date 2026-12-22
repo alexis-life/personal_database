@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Sync Dimoo, movie, and restaurant data from Obsidian vault to dashboard JSON files.
+Sync Dimoo, movie, restaurant, and collection data from Obsidian vault to dashboard JSON files.
 Run from the repo root: python3 sync_from_obsidian.py
 """
 
@@ -21,6 +21,7 @@ REST_DIR    = VAULT / "atlas/cards/restaurants"
 DESSERT_DIR = VAULT / "atlas/cards/dessert shop"
 OPTCG_DIR   = VAULT / "atlas/cards/op tcg cards"
 PLAYING_DIR = VAULT / "atlas/cards/playing cards"
+POP_CUBES_DIR = VAULT / "atlas/cards/pop cubes"
 OUT_DIR    = Path(__file__).parent
 
 # ── Shared helpers ────────────────────────────────────────────────────────────
@@ -487,6 +488,64 @@ def load_playing_cards():
     return cards
 
 
+# ── Pop Cubes ─────────────────────────────────────────────────────────────────
+
+def load_pop_cubes():
+    """Load owned Pop Cubes from atlas/cards/pop cubes/*.md.
+
+    Returns None when the directory or notes are missing so the caller can
+    leave the seeded pop_cubes.json untouched until the Obsidian note exists.
+    Only owned rows are kept (owned-only collection, like Pop Beans).
+    """
+    if not POP_CUBES_DIR.is_dir():
+        return None
+
+    md_files = sorted(POP_CUBES_DIR.glob("*.md"))
+    if not md_files:
+        return None
+
+    cubes = []
+    for f in md_files:
+        fm          = parse_frontmatter(f)
+        file_series = fm.get("series_name", "").strip()
+
+        with open(f, encoding="utf-8") as fh:
+            lines = fh.readlines()
+
+        for line in lines:
+            line = line.rstrip("\n")
+            if re.search(r"\|[-\s|]+\|", line):
+                continue
+            if not line.startswith("|"):
+                continue
+            fields = extract_inline_fields(line)
+            if not fields:
+                continue
+            name = fields.get("name", "").strip()
+            if not name:
+                continue
+
+            owned = fields.get("owned", "yes").strip().lower() or "yes"
+            if owned != "yes":
+                continue
+
+            series = fields.get("series", file_series).strip() or file_series
+            who_parts = [fields.get("who", "")]
+            for k, v in sorted(fields.items()):
+                if k.startswith("who_dup") and v and v != "n/a":
+                    who_parts.append(v)
+            who = "; ".join(p for p in who_parts if p and p != "n/a") or "n/a"
+
+            cubes.append({
+                "name":          name,
+                "series":        series,
+                "how":           fields.get("how", "n/a"),
+                "who":           who,
+                "purchase_date": parse_dimoo_date(fields.get("date", "n/a")),
+            })
+    return cubes
+
+
 # ── Main ──────────────────────────────────────────────────────────────────────
 
 if __name__ == "__main__":
@@ -519,6 +578,14 @@ if __name__ == "__main__":
     with open(OUT_DIR / "playing_cards.json", "w", encoding="utf-8") as f:
         json.dump(playing, f, ensure_ascii=False, indent=2)
     print(f"Wrote {len(playing)} playing cards → playing_cards.json")
+
+    pop_cubes = load_pop_cubes()
+    if pop_cubes is None:
+        print("Pop Cubes Obsidian notes not found; leaving pop_cubes.json unchanged")
+    else:
+        with open(OUT_DIR / "pop_cubes.json", "w", encoding="utf-8") as f:
+            json.dump(pop_cubes, f, ensure_ascii=False, indent=2)
+        print(f"Wrote {len(pop_cubes)} pop cubes → pop_cubes.json")
 
     with open(OUT_DIR / "meta.json", "w", encoding="utf-8") as f:
         json.dump({"synced_at": datetime.now(timezone.utc).isoformat()}, f, indent=2)
