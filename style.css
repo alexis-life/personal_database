@@ -478,6 +478,10 @@ tbody tr:hover td { background: #fff0f3; }
 #section-playing .col-brand { display: table-cell; }
 #section-playing.brand-filter .col-brand { display: none; }
 
+/* Pop Cubes: series column hidden when filtered to one series */
+#section-popcubes .col-series { display: table-cell; }
+#section-popcubes.series-filter .col-series { display: none; }
+
 /* ── OP TCG owner / rarity / special badges ─────────────── */
 .badge-owner-alexis { background: var(--c1); color: var(--c6); }
 .badge-owner-jordan { background: #e8e0f5; color: #4a3a8a; }
