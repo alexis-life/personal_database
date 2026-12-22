@@ -9,8 +9,8 @@ git checkout -- meta.json 2>/dev/null || true
 
 python3 sync_from_obsidian.py
 
-if ! git diff --quiet -- dimoos.json movies.json restaurants.json dessert_shops.json optcg.json playing_cards.json; then
-  git add dimoos.json movies.json restaurants.json dessert_shops.json optcg.json playing_cards.json meta.json
+if ! git diff --quiet -- dimoos.json movies.json restaurants.json dessert_shops.json optcg.json playing_cards.json pop_cubes.json; then
+  git add dimoos.json movies.json restaurants.json dessert_shops.json optcg.json playing_cards.json pop_cubes.json meta.json
   git commit -m "sync: $(date '+%Y-%m-%d %H:%M')"
   git push origin main
 fi

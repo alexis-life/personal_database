@@ -1,7 +1,7 @@
 'use strict';
 
 // ── Global state ──────────────────────────────────────────────────────────────
-var DIM = [], MOV = [], REST = [], OPTCG = [], PLAYING = [], DESSERT = [];
+var DIM = [], MOV = [], REST = [], OPTCG = [], PLAYING = [], DESSERT = [], POPCUBES = [];
 var CI = {};
 var activeSection = 'dimoo';
 var dimooFilter   = 'all';
@@ -10,6 +10,7 @@ var restYear      = 'all';
 var dessertYear   = 'all';
 var optcgOwnerCtx  = 'alexis'; // 'alexis' | 'jordan'
 var playingBrand   = 'all';
+var popCubeSeries  = 'all';
 
 // OP TCG filter/sort state: separate per owner so they don't bleed into each other
 var optcgSetAlexis = 'all';
@@ -27,6 +28,7 @@ var dessertSort      = { col: null, dir: 'asc' };
 var optcgSortAlexis  = { col: 'number', dir: 'asc' };
 var optcgSortJordan  = { col: 'number', dir: 'asc' };
 var playingSort      = { col: null, dir: 'asc' };
+var popCubeSort      = { col: null, dir: 'asc' };
 
 var PALETTE = [
   '#b9375e','#e05780','#8a2846','#ff7aa2','#ff9ebb',
@@ -168,7 +170,7 @@ function updateSortIndicators(sectionId, sortObj) {
 
 // ── Breadcrumb ────────────────────────────────────────────────────────────────
 function updateBreadcrumb(section, filter) {
-  var names = { dimoo: 'Dimoo Collection', movies: 'Movies', restaurants: 'Restaurants', dessert: 'Dessert Shops', optcg: 'OP TCG', 'jordan-optcg': "Jordan's Collection", playing: 'Playing Cards' };
+  var names = { dimoo: 'Dimoo Collection', movies: 'Movies', restaurants: 'Restaurants', dessert: 'Dessert Shops', optcg: 'OP TCG', 'jordan-optcg': "Jordan's Collection", playing: 'Playing Cards', popcubes: 'Pop Cubes' };
   var parent = names[section] || section;
   var bc = document.getElementById('breadcrumb');
 
@@ -285,6 +287,12 @@ function setSubFilter(section, value) {
     setSubItemActive('sub-playing', value);
     renderPlaying();
     updateBreadcrumb('playing', value === 'all' ? null : value);
+  } else if (section === 'popcubes') {
+    popCubeSeries = value;
+    popCubeSort   = { col: null, dir: 'asc' };
+    setSubItemActive('sub-popcubes', value);
+    renderPopCubes();
+    updateBreadcrumb('popcubes', value === 'all' ? null : value);
   }
 }
 
@@ -302,6 +310,7 @@ function showSection(section, navKey, expand) {
   else if (section === 'dessert')     renderDessertShops();
   else if (section === 'optcg')       renderOptcg();
   else if (section === 'playing')     renderPlaying();
+  else if (section === 'popcubes')    renderPopCubes();
 }
 
 // ── Setup ─────────────────────────────────────────────────────────────────────
@@ -397,12 +406,22 @@ function buildAllSubLists() {
   if (hasCardMafia) playingItems.push({ label: 'Card Mafia', value: 'cardmafia' });
   if (hasMisc)      playingItems.push({ label: 'Misc', value: 'misc' });
   buildSubList('sub-playing', playingItems, function(val) { setSubFilter('playing', val); });
+
+  // Pop Cubes series (file order, owned-only)
+  var popCubeSeriesList = Array.from(new Set(
+    POPCUBES.map(function(c) { return c.series; }).filter(Boolean)
+  ));
+  buildSubList('sub-popcubes',
+    [{ label: 'All Series', value: 'all' }].concat(popCubeSeriesList.map(function(s) { return { label: s, value: s }; })),
+    function(val) { setSubFilter('popcubes', val); }
+  );
 }
 
 // navKey → section, so a URL hash like #jordan-optcg can be resolved on load
 var NAV_KEY_SECTIONS = {
   dimoo: 'dimoo', optcg: 'optcg', 'jordan-optcg': 'optcg',
-  movies: 'movies', restaurants: 'restaurants', dessert: 'dessert', playing: 'playing'
+  movies: 'movies', restaurants: 'restaurants', dessert: 'dessert', playing: 'playing',
+  popcubes: 'popcubes'
 };
 
 function goToSection(section, navKey) {
@@ -416,6 +435,7 @@ function goToSection(section, navKey) {
     else                            { optcgSetAlexis = 'all'; optcgSortAlexis = { col: 'number', dir: 'asc' }; }
   }
   if (section === 'playing')     playingBrand = 'all';
+  if (section === 'popcubes')    popCubeSeries = 'all';
   showSection(section, navKey);
   updateBreadcrumb(navKey === 'jordan-optcg' ? 'jordan-optcg' : section, null);
   setSubItemActive('sub-' + navKey, 'all');
@@ -454,6 +474,7 @@ function setupFilters() {
   document.getElementById('o-filter-region').addEventListener('change', function() { renderOptcgTable(); });
   document.getElementById('o-search').addEventListener('input', function() { renderOptcgTable(); });
   document.getElementById('p-search').addEventListener('input',        function() { renderPlayingTable(); });
+  document.getElementById('pc-search').addEventListener('input',       function() { renderPopCubesTable(); });
 }
 
 function setupSortable() {
@@ -523,6 +544,17 @@ function setupSortable() {
       renderPlayingTable();
     });
   });
+
+  // Pop Cubes
+  document.querySelectorAll('#section-popcubes th[data-sort]').forEach(function(th) {
+    th.classList.add('sortable');
+    th.addEventListener('click', function() {
+      var col = th.dataset.sort;
+      popCubeSort.dir = popCubeSort.col === col && popCubeSort.dir === 'asc' ? 'desc' : 'asc';
+      popCubeSort.col = col;
+      renderPopCubesTable();
+    });
+  });
 }
 
 // ── Global search ─────────────────────────────────────────────────────────────
@@ -545,6 +577,9 @@ function buildGlobalSearchIndex() {
   });
   PLAYING.forEach(function(p) {
     index.push({ type: 'playing', title: p.name || p.brand, sub: 'playing cards — ' + (p.brand || ''), item: p });
+  });
+  POPCUBES.forEach(function(c) {
+    index.push({ type: 'popcubes', title: c.name, sub: 'pop cubes — ' + (c.series || ''), item: c });
   });
   return index;
 }
@@ -587,6 +622,11 @@ function goToSearchResult(result) {
     setSubFilter('playing', item.group === 'cardmafia' ? 'cardmafia' : (item.brand || 'all'));
     document.getElementById('p-search').value = item.name || item.brand || '';
     renderPlayingTable();
+  } else if (result.type === 'popcubes') {
+    showSection('popcubes', 'popcubes', true);
+    setSubFilter('popcubes', item.series || 'all');
+    document.getElementById('pc-search').value = item.name || '';
+    renderPopCubesTable();
   }
 }
 
@@ -730,11 +770,12 @@ async function init() {
     fetchJSON('dessert_shops.json'),
     fetchJSON('optcg.json'),
     fetchJSON('playing_cards.json'),
+    fetchJSON('pop_cubes.json'),
     fetchJSON('meta.json')
   ]);
-  DIM = results[0]; MOV = results[1]; REST = results[2]; DESSERT = results[3]; OPTCG = results[4]; PLAYING = results[5];
+  DIM = results[0]; MOV = results[1]; REST = results[2]; DESSERT = results[3]; OPTCG = results[4]; PLAYING = results[5]; POPCUBES = results[6];
 
-  var meta = results[6];
+  var meta = results[7];
   if (meta && meta.synced_at) {
     var el = document.getElementById('last-synced');
     if (el) el.textContent = 'last synced: ' + new Date(meta.synced_at).toLocaleString([], {
